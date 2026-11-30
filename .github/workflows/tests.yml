@@ -1,0 +1,29 @@
+# ------------------------------------------------------------------------------
+#+ Authors: 	Ran# <ran.hash@proton.me>
+#+ Created: 	2026/11/30 22:11:17.472577
+#+ Revised: 	2026/11/30 22:11:17.472577
+# ------------------------------------------------------------------------------
+
+# Build and test on every push and pull request (warnings are errors). Releases are built and signed by
+# hand (CONTRIBUTING.md): the signing key never reaches CI.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+      - name: Build and test
+        run: dotnet test -c Release

@@ -1,8 +1,8 @@
-[//]: # ( ---------------------------------------------------------------------- )
-[//]: # (+ Authors: 	Ran# <ran.hash@proton.me> )
-[//]: # (+ Created: 	2026/11/30 08:15:19.617430 )
-[//]: # (+ Revised: 	2026/11/30 08:15:19.617430 )
-[//]: # ( ---------------------------------------------------------------------- )
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/11/30 08:15:19.617430
++ Revised: 	2026/11/30 22:11:17.986854
+-->
 
 Thank you for your interest in contributing.
 
@@ -16,6 +16,7 @@ Thank you for your interest in contributing.
 - [Submitting Changes](#submitting-changes)
 - [Code Style](#code-style)
 - [Commit Style](#commit-style)
+- [Releases](#releases)
 - [License](#license)
 
 ---
@@ -72,6 +73,7 @@ Do not include credentials, server addresses, private configuration, or unrelate
 - A new endpoint needs a README row and a CHANGELOG line.
 - A method has at most 40 code lines and at most 4 parameters; nesting is at most 3 blocks deep.
 - Log with `LoggerMessage` methods; never log passwords or tokens.
+- The updater lives in `Update/`: its rules are plain classes tested without Jellyfin; `UpdateService` only holds the state.
 
 ---
 
@@ -106,6 +108,35 @@ Example:
 
 fix: return not found instead of an empty image when the page number is too high
 ```
+
+---
+
+## Releases
+
+A release is `jellyfin-plugin-reader-<version>.zip` (the plugin's dlls and `meta.json`) with `<zip>.b3`
+(one `b3sum` line) and `<zip>.minisig` (minisign's format) beside it, on GitHub, GitLab and Codeberg. The
+plugin's updater offers nothing that lacks either file.
+
+1. Promote the changelog's `[Unreleased]` section; set the version in `Directory.Build.props` and `meta.json`.
+2. Commit, tag `v<version>`, push the commit and the tag to every remote.
+3. From the tag's checkout:
+
+   ```
+   dotnet build -c Release
+   dotnet run -c Release --project tools/Jellyfin.Plugin.Reader.Release -- zip src/Jellyfin.Plugin.Reader/bin/Release/net9.0 dist
+   gpg --batch -q -d ~/.release-keys/jellyfin-plugin-reader-release-signing.key.gpg \
+     | dotnet run -c Release --project tools/Jellyfin.Plugin.Reader.Sign -- sign - dist/jellyfin-plugin-reader-<version>.zip
+   dotnet run -c Release --project tools/Jellyfin.Plugin.Reader.Sign -- verify dist/jellyfin-plugin-reader-<version>.zip
+   ```
+
+   With the key in KeePassXC instead: `keepassxc-cli show -s -a Password <db> "<entry>"` piped the same way.
+4. Create the release on every forge with the three files and that version's changelog section as notes.
+5. Add the version to Jellyfin's catalogue file and commit it:
+   `dotnet run -c Release --project tools/Jellyfin.Plugin.Reader.Release -- manifest dist/<zip> manifest.json "<changes>"`.
+
+The signing key never goes to CI or a forge. The second key in `Update/Signature/ReleaseKeys.cs` is a
+backup kept apart: if the signing key is lost or stolen, sign the next release with the backup and ship
+in it a new key list (the backup first, then a new backup).
 
 ---
 

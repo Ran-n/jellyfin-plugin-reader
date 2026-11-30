@@ -1,8 +1,8 @@
-// ------------------------------------------------------------------------------
-//+ Authors: 	Ran# <ran.hash@proton.me>
-//+ Created: 	2026/11/30 08:15:12.624753
-//+ Revised: 	2026/11/30 08:15:12.624753
-// ------------------------------------------------------------------------------
+/*
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/11/30 22:11:18.313965
++ Revised: 	2026/11/30 22:11:18.313965
+*/
 
 using System;
 using System.Threading.Tasks;
@@ -63,7 +63,9 @@ public sealed partial class ReaderAuthenticator
             return await TokenUserAsync(context).ConfigureAwait(false);
         }
 
-        if (_cache.Find(header) is { } cachedId && _userManager.GetUserById(cachedId) is { } cached)
+        // A user disabled since the login was cached loses access at once, not when the cache entry expires.
+        if (_cache.Find(header) is { } cachedId && _userManager.GetUserById(cachedId) is { } cached
+            && !cached.HasPermission(PermissionKind.IsDisabled))
         {
             return cached;
         }

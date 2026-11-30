@@ -9,6 +9,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jellyfin.Plugin.Reader", "s
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jellyfin.Plugin.Reader.Tests", "tests\Jellyfin.Plugin.Reader.Tests\Jellyfin.Plugin.Reader.Tests.csproj", "{814E0EC8-0E9A-4565-9DEF-0EF1869D3591}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{07C2787E-EAC7-C090-1BA3-A61EC2A24D84}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jellyfin.Plugin.Reader.Sign", "tools\Jellyfin.Plugin.Reader.Sign\Jellyfin.Plugin.Reader.Sign.csproj", "{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jellyfin.Plugin.Reader.Release", "tools\Jellyfin.Plugin.Reader.Release\Jellyfin.Plugin.Reader.Release.csproj", "{51678649-7851-4F9E-83EC-679F16D02C6A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -43,6 +49,30 @@ Global
 		{814E0EC8-0E9A-4565-9DEF-0EF1869D3591}.Release|x64.Build.0 = Release|Any CPU
 		{814E0EC8-0E9A-4565-9DEF-0EF1869D3591}.Release|x86.ActiveCfg = Release|Any CPU
 		{814E0EC8-0E9A-4565-9DEF-0EF1869D3591}.Release|x86.Build.0 = Release|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Debug|x64.Build.0 = Debug|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Debug|x86.Build.0 = Debug|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Release|x64.ActiveCfg = Release|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Release|x64.Build.0 = Release|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Release|x86.ActiveCfg = Release|Any CPU
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5}.Release|x86.Build.0 = Release|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Debug|x64.Build.0 = Debug|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Debug|x86.Build.0 = Debug|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Release|x64.ActiveCfg = Release|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Release|x64.Build.0 = Release|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Release|x86.ActiveCfg = Release|Any CPU
+		{51678649-7851-4F9E-83EC-679F16D02C6A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -50,5 +80,7 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{09BAEB4A-CD21-4442-A1B9-FFE4DF9F3524} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{814E0EC8-0E9A-4565-9DEF-0EF1869D3591} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{63413DC2-FD3E-46FD-86AD-89481CF4B5E5} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
+		{51678649-7851-4F9E-83EC-679F16D02C6A} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
 	EndGlobalSection
 EndGlobal

@@ -1,0 +1,17 @@
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/11/30 22:11:29.567263
++ Revised: 	2026/11/30 22:11:29.567263
+-->
+
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <AssemblyName>jellyfin-plugin-reader-release</AssemblyName>
+        <RootNamespace>Jellyfin.Plugin.Reader.Release</RootNamespace>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Jellyfin.Plugin.Reader\Jellyfin.Plugin.Reader.csproj" />
+    </ItemGroup>
+</Project>

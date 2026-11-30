@@ -1,0 +1,11 @@
+[
+  {
+    "guid": "6f1c9b52-3d4e-4b8a-9e7f-2a5c8d0b1e34",
+    "name": "Reader",
+    "description": "API for e-reader apps such as KOReader: series in reading order, next item, comic page streaming and reading progress.",
+    "overview": "Reader API for KOReader and other e-readers",
+    "owner": "Ran-n",
+    "category": "Books",
+    "versions": []
+  }
+]

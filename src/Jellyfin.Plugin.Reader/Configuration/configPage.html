@@ -1,0 +1,93 @@
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/11/30 22:11:18.712723
++ Revised: 	2026/11/30 22:11:18.712723
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Reader</title>
+</head>
+<body>
+    <div id="ReaderConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-button,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <h2 class="sectionTitle">Updates</h2>
+                <p id="readerVersion"></p>
+                <p id="readerStatus" aria-live="polite"></p>
+                <p id="readerError" style="color: #e05a4f;" role="alert"></p>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="readerAutomatic" />
+                        <span>Check for updates automatically</span>
+                    </label>
+                    <div class="fieldDescription">Once a day the plugin asks GitHub and GitLab for a newer release, sending only its name and version.</div>
+                </div>
+                <div>
+                    <button is="emby-button" type="button" id="readerCheck" class="raised button-submit block"><span>Check now</span></button>
+                    <button is="emby-button" type="button" id="readerInstall" class="raised block"><span>Update</span></button>
+                    <button is="emby-button" type="button" id="readerSkip" class="raised block"><span>Skip this version</span></button>
+                    <button is="emby-button" type="button" id="readerUnskip" class="raised block"><span>Stop skipping</span></button>
+                </div>
+                <p class="fieldDescription">An update is checked against the plugin's release key before and after it is downloaded, then put beside this version. It starts when Jellyfin restarts.</p>
+
+                <h2 class="sectionTitle">About</h2>
+                <p>Reader plugin <span id="readerAboutVersion"></span>, by Ran#. License: PayBack License (PBL) v2.0.</p>
+                <p>
+                    <a is="emby-linkbutton" class="button-link" href="https://github.com/Ran-n/jellyfin-plugin-reader" target="_blank" rel="noopener">GitHub</a> ·
+                    <a is="emby-linkbutton" class="button-link" href="https://gitlab.com/Ran-n/jellyfin-plugin-reader" target="_blank" rel="noopener">GitLab</a> ·
+                    <a is="emby-linkbutton" class="button-link" href="https://codeberg.org/ran-n/jellyfin-plugin-reader" target="_blank" rel="noopener">Codeberg</a>
+                </p>
+            </div>
+        </div>
+        <script type="text/javascript">
+            (function () {
+                var page = document.querySelector('#ReaderConfigPage');
+                var state = null;
+
+                function show(next) {
+                    state = next;
+                    page.querySelector('#readerVersion').textContent = 'Version ' + next.Version;
+                    page.querySelector('#readerAboutVersion').textContent = next.Version;
+                    page.querySelector('#readerStatus').textContent = next.Status;
+                    page.querySelector('#readerAutomatic').checked = next.CheckAutomatically;
+                    var install = page.querySelector('#readerInstall');
+                    install.disabled = !next.Offer || next.Busy;
+                    install.querySelector('span').textContent = next.Offer ? 'Update to ' + next.Offer : 'Update';
+                    page.querySelector('#readerSkip').disabled = !next.Offer || next.Busy;
+                    var unskip = page.querySelector('#readerUnskip');
+                    unskip.disabled = !next.Skipped || next.Busy;
+                    unskip.querySelector('span').textContent = next.Skipped ? 'Stop skipping ' + next.Skipped : 'Stop skipping';
+                    page.querySelector('#readerCheck').disabled = next.Busy;
+                }
+
+                function call(method, path) {
+                    page.querySelector('#readerError').textContent = '';
+                    Dashboard.showLoadingMsg();
+                    return ApiClient.ajax({ type: method, url: ApiClient.getUrl('Reader/Update' + path), dataType: 'json' })
+                        .then(show, function (response) {
+                            if (response && response.status === 409 && response.json) {
+                                return response.json().then(function (reason) { page.querySelector('#readerError').textContent = reason; });
+                            }
+                            page.querySelector('#readerError').textContent = 'The server didn’t answer. Try again.';
+                        })
+                        .finally(function () { Dashboard.hideLoadingMsg(); });
+                }
+
+                page.addEventListener('pageshow', function () { call('GET', ''); });
+                page.querySelector('#readerCheck').addEventListener('click', function () { call('POST', '/Check'); });
+                page.querySelector('#readerInstall').addEventListener('click', function () { call('POST', '/Install'); });
+                page.querySelector('#readerSkip').addEventListener('click', function () {
+                    if (state && state.Offer) { call('POST', '/Skip?version=' + encodeURIComponent(state.Offer)); }
+                });
+                page.querySelector('#readerUnskip').addEventListener('click', function () { call('POST', '/Unskip'); });
+                page.querySelector('#readerAutomatic').addEventListener('change', function (event) {
+                    call('POST', '/Automatic?on=' + event.target.checked);
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

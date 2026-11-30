@@ -1,0 +1,17 @@
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/11/30 22:11:29.894261
++ Revised: 	2026/11/30 22:11:29.894261
+-->
+
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <AssemblyName>jellyfin-plugin-reader-sign</AssemblyName>
+        <RootNamespace>Jellyfin.Plugin.Reader.Sign</RootNamespace>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Jellyfin.Plugin.Reader\Jellyfin.Plugin.Reader.csproj" />
+    </ItemGroup>
+</Project>
