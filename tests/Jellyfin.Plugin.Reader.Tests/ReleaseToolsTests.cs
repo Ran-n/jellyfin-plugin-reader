@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 22:11:28.989355
-+ Revised: 	2026/11/30 22:30:10.417147
++ Revised: 	2026/11/30 22:38:10.353912
 */
 
 using System;
@@ -100,7 +100,9 @@ public sealed class ReleaseToolsTests : IDisposable
     public void TheCatalogueGetsOneEntryPerVersionNewestFirst()
     {
         var manifest = Path.Combine(_folder, "manifest.json");
-        File.Copy(Path.Combine(Repo(), "manifest.json"), manifest);
+        var catalogue = JsonNode.Parse(File.ReadAllText(Path.Combine(Repo(), "manifest.json")))!.AsArray();
+        catalogue[0]!["versions"] = new JsonArray(); // the repo's file lists the real releases
+        File.WriteAllText(manifest, catalogue.ToJsonString());
         var zip = Path.Combine(_folder, "jellyfin-plugin-reader-0.3.0.zip");
         File.WriteAllText(zip, "zip");
         ReleaseTool.Manifest(zip, manifest, "first", DateTimeOffset.UnixEpoch);
@@ -110,6 +112,11 @@ public sealed class ReleaseToolsTests : IDisposable
         Assert.Equal("0.3.0.0", versions[0]!["version"]!.GetValue<string>());
         Assert.Equal("again", versions[0]!["changelog"]!.GetValue<string>());
         Assert.Equal("https://github.com/Ran-n/jellyfin-plugin-reader/releases/download/v0.3.0/jellyfin-plugin-reader-0.3.0.zip", versions[0]!["sourceUrl"]!.GetValue<string>());
-        Assert.Equal(32, versions[0]!["checksum"]!.GetValue<string>().Length);
+        Assert.Matches("^[0-9A-F]{32}$", versions[0]!["checksum"]!.GetValue<string>());
+        var newer = Path.Combine(_folder, "jellyfin-plugin-reader-0.4.0.zip");
+        File.WriteAllText(newer, "zip");
+        ReleaseTool.Manifest(newer, manifest, "newer", DateTimeOffset.UnixEpoch);
+        versions = JsonNode.Parse(File.ReadAllText(manifest))![0]!["versions"]!.AsArray();
+        Assert.Equal(["0.4.0.0", "0.3.0.0"], versions.Select(v => v!["version"]!.GetValue<string>()).ToArray());
     }
 }
