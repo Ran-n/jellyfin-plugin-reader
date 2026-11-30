@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 08:15:19.458831
-+ Revised: 	2026/11/30 16:52:58.003619
++ Revised: 	2026/11/30 16:54:31.412283
 -->
 
 # Changelog
@@ -10,6 +10,8 @@ All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-11-30
 
 ### Added
 
