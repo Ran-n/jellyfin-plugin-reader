@@ -1,0 +1,15 @@
+{
+  "category": "Books",
+  "changelog": "See CHANGELOG.md in the repository",
+  "description": "API for e-reader apps such as KOReader: series in reading order, next item, comic page streaming and reading progress.",
+  "guid": "6f1c9b52-3d4e-4b8a-9e7f-2a5c8d0b1e34",
+  "name": "Reader",
+  "overview": "Reader API for KOReader and other e-readers",
+  "owner": "Ran-n",
+  "targetAbi": "10.11.0.0",
+  "timestamp": "2026-11-30T00:00:00.0000000Z",
+  "version": "0.1.0.0",
+  "assemblies": [
+    "Jellyfin.Plugin.Reader.dll"
+  ]
+}

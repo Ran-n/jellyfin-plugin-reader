@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="Jellyfin.Controller" Version="10.11.0" />
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="Jellyfin.Plugin.Reader.Tests" />
+    </ItemGroup>
+    <ItemGroup>
+        <!-- Jellyfin reads the plugin's name, version and ABI from meta.json next to the dll. -->
+        <None Include="meta.json" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+</Project>
