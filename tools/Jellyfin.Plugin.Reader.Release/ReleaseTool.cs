@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 22:11:29.784602
-+ Revised: 	2026/11/30 22:30:10.392093
++ Revised: 	2026/11/30 22:34:36.757686
 */
 
 using System;
@@ -116,7 +116,8 @@ public static class ReleaseTool
         using (var stream = File.OpenRead(zip))
         {
 #pragma warning disable CA5351 // Jellyfin's plugin catalogue format checks downloads with MD5; the .minisig is the real proof.
-            md5 = Convert.ToHexStringLower(MD5.HashData(stream));
+            // Upper case: Jellyfin compares it ignoring case, and lower-case 32-hex strings trip leak scanners as IDs.
+            md5 = Convert.ToHexString(MD5.HashData(stream));
 #pragma warning restore CA5351
         }
 
