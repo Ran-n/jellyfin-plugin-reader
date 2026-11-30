@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 08:15:19.617430
-+ Revised: 	2026/11/30 22:11:17.986854
++ Revised: 	2026/11/30 22:30:10.367152
 -->
 
 Thank you for your interest in contributing.
@@ -119,11 +119,11 @@ plugin's updater offers nothing that lacks either file.
 
 1. Promote the changelog's `[Unreleased]` section; set the version in `Directory.Build.props` and `meta.json`.
 2. Commit, tag `v<version>`, push the commit and the tag to every remote.
-3. From the tag's checkout:
+3. From the tag's checkout (`publish`, not `build`: only it copies BouncyCastle beside the plugin):
 
    ```
-   dotnet build -c Release
-   dotnet run -c Release --project tools/Jellyfin.Plugin.Reader.Release -- zip src/Jellyfin.Plugin.Reader/bin/Release/net9.0 dist
+   dotnet publish src/Jellyfin.Plugin.Reader -c Release -o dist/build
+   dotnet run -c Release --project tools/Jellyfin.Plugin.Reader.Release -- zip dist/build dist
    gpg --batch -q -d ~/.release-keys/jellyfin-plugin-reader-release-signing.key.gpg \
      | dotnet run -c Release --project tools/Jellyfin.Plugin.Reader.Sign -- sign - dist/jellyfin-plugin-reader-<version>.zip
    dotnet run -c Release --project tools/Jellyfin.Plugin.Reader.Sign -- verify dist/jellyfin-plugin-reader-<version>.zip

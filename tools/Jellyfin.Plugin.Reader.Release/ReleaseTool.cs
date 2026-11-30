@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 22:11:29.784602
-+ Revised: 	2026/11/30 22:11:29.784602
++ Revised: 	2026/11/30 22:30:10.392093
 */
 
 using System;
@@ -66,9 +66,16 @@ public static class ReleaseTool
         }
 
         var files = meta.RootElement.GetProperty("assemblies").EnumerateArray().Select(a => a.GetString()!).Append("meta.json").Order(StringComparer.Ordinal).ToList();
+        var missing = files.Where(name => !File.Exists(Path.Combine(buildFolder, name))).ToList();
+        if (missing.Count > 0)
+        {
+            throw new FileNotFoundException($"{buildFolder} lacks {string.Join(", ", missing)}; build it with dotnet publish");
+        }
+
         Directory.CreateDirectory(outFolder);
         var zipPath = Path.Combine(outFolder, ReleaseInfo.AssetName(version));
-        using (var stream = new FileStream(zipPath, FileMode.Create))
+        var partPath = zipPath + ".part";
+        using (var stream = new FileStream(partPath, FileMode.Create))
         using (var archive = new ZipArchive(stream, ZipArchiveMode.Create))
         {
             foreach (var name in files)
@@ -82,6 +89,7 @@ public static class ReleaseTool
             }
         }
 
+        File.Move(partPath, zipPath, overwrite: true);
         string hash;
         using (var zip = File.OpenRead(zipPath))
         {

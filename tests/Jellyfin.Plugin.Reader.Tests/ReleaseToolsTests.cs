@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 22:11:28.989355
-+ Revised: 	2026/11/30 22:11:28.989355
++ Revised: 	2026/11/30 22:30:10.417147
 */
 
 using System;
@@ -81,6 +81,19 @@ public sealed class ReleaseToolsTests : IDisposable
         Assert.Equal(["BouncyCastle.Cryptography.dll", "Jellyfin.Plugin.Reader.dll", "meta.json"], archive.Entries.Select(e => e.FullName).ToArray());
         using var zip = File.OpenRead(first[0]);
         Assert.Equal($"{Hashes.Of(zip).Blake3Hex}  {Path.GetFileName(first[0])}\n", File.ReadAllText(first[1]));
+    }
+
+    [Fact]
+    public void ABuildLackingAnAssemblyLeavesNoZip()
+    {
+        var build = Path.Combine(_folder, "build");
+        Directory.CreateDirectory(build);
+        var source = Path.GetDirectoryName(typeof(ReaderPlugin).Assembly.Location)!;
+        File.Copy(Path.Combine(source, "meta.json"), Path.Combine(build, "meta.json"));
+        File.Copy(Path.Combine(source, "Jellyfin.Plugin.Reader.dll"), Path.Combine(build, "Jellyfin.Plugin.Reader.dll"));
+        var error = Assert.Throws<FileNotFoundException>(() => ReleaseTool.Zip(build, Path.Combine(_folder, "out"), ReleaseInfo.Current));
+        Assert.Contains("BouncyCastle.Cryptography.dll", error.Message, StringComparison.Ordinal);
+        Assert.False(Directory.Exists(Path.Combine(_folder, "out")));
     }
 
     [Fact]
