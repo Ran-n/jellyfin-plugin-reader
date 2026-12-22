@@ -1,0 +1,4 @@
+# Run on Linux runners and in the bash CI script: bash and YAML need LF line endings in every checkout.
+*.sh   text eol=lf
+*.yml  text eol=lf
+.gitattributes  text eol=lf

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 08:15:19.617430
-+ Revised: 	2026/11/30 22:30:10.367152
++ Revised: 	2026/12/22 12:35:43.141973
 -->
 
 Thank you for your interest in contributing.
@@ -59,7 +59,8 @@ Open an issue that describes the problem, your proposed solution, and the altern
 5. Open a pull request against `main`.
 6. Describe why the change is needed and how you verified it (against which Jellyfin version).
 
-Run `dotnet test -c Release` from the repository root. Warnings are errors.
+Run `bash tools/ci.sh` from the repository root before you push. It is the same script CI runs: the locked
+restore, the format check, then the build and the tests with warnings as errors. It needs the .NET 9 SDK.
 
 Keep each pull request focused on one concern.
 Do not include credentials, server addresses, private configuration, or unrelated generated files.

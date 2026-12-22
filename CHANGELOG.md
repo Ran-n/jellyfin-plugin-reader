@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 08:15:19.458831
-+ Revised: 	2026/11/30 22:24:24.131357
++ Revised: 	2026/12/22 12:44:30.337881
 -->
 
 # Changelog
@@ -10,6 +10,10 @@ All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+### Changed
+
+- Changed continuous integration on GitHub and GitLab to run `tools/ci.sh`, which can also be run locally before pushing, and changed the GitHub actions to their Node 24 versions
 
 ## [0.2.0] - 2026-11-30
 
