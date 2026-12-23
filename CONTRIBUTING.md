@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 08:15:19.617430
-+ Revised: 	2026/12/22 12:35:43.141973
++ Revised: 	2026/12/24 00:56:13.313419
 -->
 
 Thank you for your interest in contributing.
@@ -115,7 +115,7 @@ fix: return not found instead of an empty image when the page number is too high
 ## Releases
 
 A release is `jellyfin-plugin-reader-<version>.zip` (the plugin's dlls and `meta.json`) with `<zip>.b3`
-(one `b3sum` line) and `<zip>.minisig` (minisign's format) beside it, on GitHub, GitLab and Codeberg. The
+(one `b3sum` line) and `<zip>.minisig` (minisign's format) beside it, on GitHub and GitLab. The
 plugin's updater offers nothing that lacks either file.
 
 1. Promote the changelog's `[Unreleased]` section; set the version in `Directory.Build.props` and `meta.json`.

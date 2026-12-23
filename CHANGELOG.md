@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 08:15:19.458831
-+ Revised: 	2026/12/23 23:13:59.383392
++ Revised: 	2026/12/24 00:56:13.396942
 -->
 
 # Changelog
@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Removed
 
 - Removed the GitLab pipeline, which repeated those checks
+- Removed the Codeberg link from the settings page's About section and Codeberg from the release steps; the plugin is published on GitHub and GitLab only
 
 ## [0.2.0] - 2026-11-30
 
