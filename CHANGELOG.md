@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 08:15:19.458831
-+ Revised: 	2026/12/22 16:00:39.694508
++ Revised: 	2026/12/23 23:13:59.383392
 -->
 
 # Changelog
@@ -13,8 +13,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- GitLab runs its pipeline only for main, tags, merge requests and by hand, not for every push, to save its scarce free CI minutes; GitHub still checks every push (2026-12-22)
-- Changed continuous integration on GitHub and GitLab to run `tools/ci.sh`, which can also be run locally before pushing, and changed the GitHub actions to their Node 24 versions
+- Changed the checks to one script, `tools/ci.sh`, run on the PC before each push; GitHub runs it for version tags, pull requests and by hand, and its actions moved to Node 24
+
+### Removed
+
+- Removed the GitLab pipeline, which repeated those checks
 
 ## [0.2.0] - 2026-11-30
 
