@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/11/30 08:15:19.458831
-+ Revised: 	2026/12/24 00:56:13.396942
++ Revised: 	2026/12/24 01:30:15.801531
 -->
 
 # Changelog
@@ -13,7 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Changed the checks to one script, `tools/ci.sh`, run on the PC before each push; GitHub runs it for version tags, pull requests and by hand, and its actions moved to Node 24
+- Changed the checks to one script, `tools/ci.sh`, run on the PC before each push; GitHub runs it for pull requests and by hand, and its actions moved to Node 24
 
 ### Removed
 
